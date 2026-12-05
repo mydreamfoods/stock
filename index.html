@@ -17,6 +17,7 @@
     --border:   #263044;
     --accent:   #3b82f6;
     --accent-s: rgba(59,130,246,0.1);
+    --accent-r: rgba(59,130,246,0.18);
     --green:    #22c55e;
     --green-s:  rgba(34,197,94,0.1);
     --amber:    #f59e0b;
@@ -34,6 +35,7 @@
     --label:    #a0aab8;
     --border-r: 10px;
     --shadow:   0 1px 3px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -50,6 +52,7 @@
     padding: 0 28px;
     height: 54px;
     display: flex; align-items: center; gap: 14px;
+    position: sticky; top: 0; z-index: 60;
   }
   .topbar-logo { font-size: 20px; line-height: 1; }
   .topbar h1 { font-size: 15px; font-weight: 600; }
@@ -99,6 +102,7 @@
   }
   .sidebar.collapsed { margin-left: -230px; opacity: 0; pointer-events: none; }
   .side-group { margin-bottom: 4px; }
+  .side-group.sep { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
   .side-link {
     display: flex; align-items: center; gap: 10px;
     padding: 10px 20px;
@@ -149,7 +153,7 @@
   }
   .filter-field { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
   .filter-field label { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-  select, input[type="date"], input[type="text"].ftext {
+  select, input[type="date"], input[type="text"].ftext, input[type="number"], input[type="text"].gtext {
     appearance: none; -webkit-appearance: none;
     background: var(--surface2);
     border: 1px solid var(--border);
@@ -168,7 +172,8 @@
     background-position: right 10px center;
     padding-right: 28px;
   }
-  select:focus, input[type="date"]:focus, input.ftext:focus { border-color: var(--accent); }
+  select:focus, input[type="date"]:focus, input.ftext:focus, input[type="number"]:focus { border-color: var(--accent); }
+  select:disabled { opacity: 0.4; cursor: not-allowed; }
   input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5); cursor: pointer; }
   .btn-reset-filter {
     background: transparent; border: 1px solid var(--border);
@@ -218,7 +223,7 @@
 
   /* ── Table ── */
   .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--border-r); overflow: hidden; box-shadow: var(--shadow); }
-  .table-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .table-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
   .table-title { font-size: 13px; font-weight: 600; color: var(--text); }
   .row-count {
     background: var(--surface2); border: 1px solid var(--border);
@@ -269,7 +274,7 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── Error banner ── */
+  /* ── Error / info banner ── */
   .err-banner {
     display: none; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25);
     border-radius: 9px; padding: 12px 18px; font-size: 13px; color: var(--red);
@@ -318,6 +323,163 @@
   .f-combo-item:hover, .f-combo-item.fc-active { background: var(--accent-s); color: var(--accent); }
   .f-combo-item mark { background: transparent; color: var(--accent); font-weight: 700; }
   .f-combo-empty { padding: 9px 12px; font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* ═══════════ New-Entry-specific styles ═══════════ */
+  .entry-wrap { max-width: 760px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-head-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .card-head-badge {
+    margin-left: auto;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: none;
+    padding: 3px 9px; border-radius: 20px;
+    background: var(--accent-s); color: var(--accent);
+    border: 1px solid rgba(59,130,246,0.3);
+  }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--label); }
+  .field label .req { color: var(--accent); margin-left: 2px; }
+
+  .banner {
+    display: flex; align-items: center; gap: 10px;
+    border-radius: 10px; padding: 11px 15px;
+    font-size: 13px; margin-bottom: 12px;
+  }
+  .banner-load { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); color: var(--amber); }
+  .banner-err  { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); color: var(--red); display: none; }
+  .banner-warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); color: var(--amber); display: none; }
+  .banner-info { background: var(--accent-s); border: 1px solid rgba(59,130,246,0.35); color: var(--accent); display: none; }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(245,158,11,0.3); border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  .banner-dismiss {
+    margin-left: auto; background: none; border: none; color: inherit;
+    font-size: 15px; cursor: pointer; opacity: 0.7; flex-shrink: 0;
+  }
+  .banner-dismiss:hover { opacity: 1; }
+  .retry-btn {
+    margin-left: auto;
+    background: transparent; border: 1px solid var(--red);
+    color: var(--red); font-size: 12px; font-weight: 500;
+    padding: 4px 11px; border-radius: 6px;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+  }
+  .retry-btn:hover { background: rgba(239,68,68,0.1); }
+
+  .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .btn-clear {
+    padding: 10px 20px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--muted); font-size: 13.5px; font-weight: 500;
+    font-family: 'Outfit', sans-serif; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-clear:hover { background: var(--border); color: var(--text); }
+  .btn-submit {
+    padding: 10px 28px; border-radius: 9px; border: none;
+    background: var(--accent); color: #fff;
+    font-size: 13.5px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  }
+  .btn-submit:hover { background: #2f6fd8; box-shadow: 0 4px 14px rgba(59,130,246,0.4); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  #entryToast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    padding: 12px 20px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 500;
+    display: flex; align-items: center; gap: 9px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.25s;
+    opacity: 0; z-index: 9999; min-width: 210px;
+    color: #fff;
+  }
+  #entryToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  #entryToast.success { background: var(--green); }
+  #entryToast.fail    { background: var(--red); }
+
+  .efilter-row { display: grid; grid-template-columns: 1fr 180px; gap: 10px; margin-bottom: 16px; }
+  .ptable-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  table.ptable { width: 100%; border-collapse: collapse; }
+  table.ptable thead th {
+    background: var(--surface2); font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5; cursor: default;
+  }
+  table.ptable thead th:hover { color: var(--muted); }
+  table.ptable thead th.col-qty { text-align: center; width: 130px; }
+  table.ptable thead th.col-avail { text-align: center; width: 90px; }
+  table.ptable tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: middle; color: var(--text); }
+  table.ptable tbody tr:last-child td { border-bottom: none; }
+  table.ptable tbody tr:hover { background: var(--surface2); }
+  table.ptable tbody tr.has-qty { background: var(--green-s); }
+  table.ptable tbody tr.has-qty:hover { background: rgba(34,197,94,0.16); }
+  .ptable-scroll { max-height: 480px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .p-segment { font-size: 11px; color: var(--muted); }
+  .p-name { font-weight: 500; color: var(--text); word-break: break-word; }
+  .p-avail { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .p-avail.zero { color: var(--muted); }
+  .qty-input {
+    width: 100%; text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; font-weight: 500; padding: 7px 8px;
+  }
+  .qty-input.over-limit { border-color: var(--red); background: rgba(239,68,68,0.1); color: var(--red); }
+  .ptable-empty { padding: 30px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  .summary-bar {
+    position: sticky; bottom: 0; background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .summary-count { font-size: 12.5px; color: var(--muted); }
+  .summary-total { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text); }
+  .summary-total span { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .g3, .g2, .efilter-row { grid-template-columns: 1fr; }
+    .card { padding: 14px; border-radius: 12px; }
+    .card-head { font-size: 10px; margin-bottom: 14px; padding-bottom: 10px; }
+    .ptable-scroll { max-height: 56vh; }
+    table.ptable thead th { padding: 9px 8px; font-size: 9.5px; }
+    table.ptable tbody td { padding: 7px 8px; font-size: 13px; }
+    table.ptable thead th.col-avail { width: 56px; }
+    table.ptable thead th.col-qty { width: 84px; }
+    .qty-input { padding: 8px 4px; font-size: 14px; }
+    .p-name { font-size: 13px; }
+    .summary-bar { padding: 12px 14px; flex-wrap: wrap; gap: 6px; }
+    .summary-total { font-size: 14.5px; }
+    .btn-row { flex-direction: column-reverse; gap: 8px; }
+    .btn-row .btn-clear, .btn-row .btn-submit { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -326,12 +488,12 @@
   <button class="btn-sidebar-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Show/hide sidebar">☰</button>
   <span class="topbar-logo">🏭</span>
   <div>
-    <h1>Production Dashboard</h1>
+    <h1>Stock</h1>
     <p>My Dream Foods Limited</p>
   </div>
   <div class="topbar-right">
     <span id="lastRefresh"></span>
-    <a class="btn-form-link" href="https://mydreamfoods.github.io/stock/md.html" target="_blank">+ New Entry</a>
+    <button class="btn-form-link" onclick="showView('entry')">✍️ New Entry</button>
     <button class="btn-refresh" onclick="loadData(true)">⟳ Refresh</button>
   </div>
 </div>
@@ -359,6 +521,11 @@
         <div class="side-child" data-tab="Opening Stock" onclick="showView('entries', 'Opening Stock')">🔵 Opening Stock</div>
         <div class="side-child" data-tab="Stock In" onclick="showView('entries', 'Stock In')">🟢 Stock In</div>
         <div class="side-child" data-tab="Stock Out" onclick="showView('entries', 'Stock Out')">🔴 Stock Out</div>
+      </div>
+    </div>
+    <div class="side-group sep" id="sideGroupEntry">
+      <div class="side-link" id="sideLinkEntry" onclick="showView('entry')">
+        <span class="side-icon">✍️</span> New Entry
       </div>
     </div>
   </div>
@@ -445,7 +612,8 @@
       <div class="table-head">
         <span class="table-title">Current Stock</span>
         <span class="row-count" id="stockRowCount">0 products</span>
-        <div style="margin-left:auto;display:flex;gap:8px;">
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-refresh" onclick="carryForwardToOpeningStock()" title="Post today's Current Stock straight in as tomorrow's Opening Stock">↪ Carry Forward to Opening Stock</button>
           <button class="btn-refresh" onclick="exportStockExcel()">⬇ Excel</button>
           <button class="btn-refresh" onclick="exportStockPDF()">⬇ PDF</button>
         </div>
@@ -612,6 +780,96 @@
     </div>
   </div>
 
+  <!-- ═══ NEW ENTRY VIEW ═══ -->
+  <div id="entrySection" style="display:none;">
+    <div class="entry-wrap">
+
+      <div class="banner banner-load" id="efLoadBanner">
+        <div class="spinner"></div>
+        <span id="efLoadMsg">Loading names &amp; products…</span>
+      </div>
+      <div class="banner banner-err" id="efErrBanner">
+        <span id="efErrMsg">⚠ Failed to load</span>
+        <button class="retry-btn" onclick="initEntryForm()">↺ Retry</button>
+      </div>
+      <div class="banner banner-warn" id="warnBanner"><span id="warnMsg"></span></div>
+      <div class="banner banner-info" id="carryForwardBanner">
+        <span id="carryForwardMsg"></span>
+        <button class="banner-dismiss" onclick="document.getElementById('carryForwardBanner').style.display='none';">✕</button>
+      </div>
+
+      <form id="form" novalidate>
+
+        <!-- Submission Details -->
+        <div class="card">
+          <div class="card-head"><span class="card-head-dot"></span> Submission Details</div>
+          <div class="g3">
+            <div class="field">
+              <label>Date <span class="req">*</span></label>
+              <input type="date" id="date" onchange="onDateChange()"/>
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label>Name <span class="req">*</span></label>
+              <select id="name" onchange="onNameChange()">
+                <option value="">— Select Name —</option>
+              </select>
+            </div>
+          </div>
+          <input type="hidden" id="email"/>
+          <input type="hidden" id="department"/>
+        </div>
+
+        <!-- Products table -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-dot"></span> Products &amp; Quantity
+            <span class="card-head-badge" id="stockRefreshBadge" style="display:none;cursor:pointer;" onclick="refreshStockOutStock()">↺ Refresh stock</span>
+          </div>
+
+          <div class="efilter-row">
+            <input type="text" id="searchBox" placeholder="🔍 Search product…" class="ftext" oninput="renderProductTable()"/>
+            <select id="segmentFilter" onchange="renderProductTable()">
+              <option value="">All Segments</option>
+            </select>
+          </div>
+
+          <div class="ptable-wrap">
+            <div class="ptable-scroll">
+              <table class="ptable">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="col-avail" id="availHeader" style="display:none;">Avail</th>
+                    <th class="col-qty">Quantity</th>
+                  </tr>
+                </thead>
+                <tbody id="ptableBody">
+                  <tr><td colspan="3"><div class="ptable-empty">Select your name to load products</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="summary-bar">
+            <span class="summary-count" id="summaryCount">0 products selected</span>
+            <div style="display:flex;align-items:center;gap:18px;">
+              <span class="summary-total" id="summaryAvailWrap" style="display:none;font-size:13px;color:var(--accent);">Total Available Stock: <span id="summaryAvailTotal" style="font-size:15px;">0</span></span>
+              <span class="summary-total">Total Quantity: <span id="summaryTotal">0</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-clear" id="clearBtn" onclick="resetForm()">Clear All</button>
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            <span id="submitLabel">Submit Entry</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
 </div>
 </div>
 
@@ -633,47 +891,12 @@
   </div>
 </div>
 
+<div id="entryToast"><span id="entryToastIcon">✓</span><span id="entryToastMsg"></span></div>
+
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxfcWADNwzwojx4Hyg8Ww86Difl7zmwB6tBY0sRMZRJeiyJQ9PRd2T0MKPGxW6XulPohQ/exec';
 
-let stockRows   = [];  // from getCurrentStock — Current Stock sheet, verbatim
-let entryRows   = [];  // from getAllEntries — merged raw entries, all 4 tabs
-let stockSortCol = 'quantity', stockSortDir = -1; // default: Current Qty, highest first
-let lastStockRows = []; // filtered + sorted rows behind the table right now, for Excel/PDF export
-let entrySortCol = 'date', entrySortDir = 1;
-let barChart, doughnutChart;
-
-// ── Sidebar / view state ──────────────────────────────
-let currentView = 'stock';   // 'stock' | 'oldstock' | 'entries'
-let entriesTab  = null;      // null = all, else one of the ENTRY_TABS names
-
-function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-function toggleEntriesGroup() { document.getElementById('sideGroupEntries').classList.toggle('open'); }
-
-function showView(view, tab) {
-  currentView = view;
-  entriesTab  = tab || null;
-
-  document.getElementById('stockSection').style.display    = view === 'stock'    ? '' : 'none';
-  document.getElementById('oldStockSection').style.display  = view === 'oldstock' ? '' : 'none';
-  document.getElementById('entriesSection').style.display  = view === 'entries'  ? '' : 'none';
-
-  document.getElementById('sideLinkStock').classList.toggle('active', view === 'stock');
-  document.getElementById('sideLinkOldStock').classList.toggle('active', view === 'oldstock');
-  document.getElementById('sideLinkEntries').classList.toggle('active', view === 'entries' && !tab);
-  document.querySelectorAll('.side-child').forEach(el =>
-    el.classList.toggle('active', view === 'entries' && el.dataset.tab === tab)
-  );
-  if (view === 'entries') document.getElementById('sideGroupEntries').classList.add('open');
-
-  const badge = document.getElementById('entriesTabBadge');
-  badge.textContent = tab || '';
-  badge.style.display = tab ? 'inline-block' : 'none';
-
-  if (view === 'entries')  renderEntries();
-  if (view === 'oldstock') renderOldStock();
-}
-
+// ═══════════════════ Shared networking helpers ═══════════════════
 // Apps Script serves an HTML page instead of JSON in a few different
 // situations, and they need different fixes — so instead of a single
 // generic "blocked by sign-in" message (which is wrong most of the time
@@ -693,25 +916,20 @@ function parseGasResponse(responseText) {
     if (/we're sorry|a server error occurred|script function not found|exceeded maximum execution time/i.test(trimmed)) {
       throw new Error('Apps Script error — the deployed script hit an error. Open Extensions ▸ Apps Script ▸ Executions to see why, and make sure you redeployed (New version) after the last edit.');
     }
-    throw new Error('Google returned a page instead of data — most likely Code.gs wasn\'t redeployed as a New version after the last edit. (Editing the script does not update the live URL by itself.)');
+    throw new Error('Google returned a page instead of data — most likely Code.gs wasn\'t redeployed as a New version after the last edit.');
   }
-  try {
-    return JSON.parse(trimmed);
-  } catch (e) {
-    throw new Error('Unexpected response: ' + trimmed.slice(0, 120));
-  }
+  try { return JSON.parse(trimmed); }
+  catch (e) { throw new Error('Unexpected response: ' + trimmed.slice(0, 120)); }
 }
 
-// ── XHR helper ────────────────────────────────────────
-// Timeout is generous (2 min) because a huge spreadsheet can genuinely take
-// a while for Apps Script to read+serialize — that's a slow response, not
-// a broken one, and should get more patience rather than an error.
+// Timeout is generous (2 min) — a huge spreadsheet can genuinely take a
+// while for Apps Script to read+serialize; that's slow, not broken.
 function xhrGet(url, onSlow) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.timeout = 120000;
-    const slowTimer = setTimeout(() => { if (onSlow) onSlow(); }, 10000);
+    const slowTimer = setTimeout(() => { if (onSlow) onSlow(); }, 8000);
     xhr.onload = () => {
       clearTimeout(slowTimer);
       try { resolve(parseGasResponse(xhr.responseText)); }
@@ -736,7 +954,52 @@ async function safeFetch(url, retries = 3, onSlow) {
   }
 }
 
-// ── Load ──────────────────────────────────────────────
+function fmt(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
+
+// ═══════════════════ Sidebar / view state ═══════════════════
+let stockRows = [];  // from getCurrentStock
+let entryRows = [];  // from getAllEntries
+let stockSortCol = 'quantity', stockSortDir = -1;
+let lastStockRows = [];
+let entrySortCol = 'date', entrySortDir = 1;
+let barChart, doughnutChart;
+
+let currentView = 'stock';
+let entriesTab  = null;
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
+function toggleEntriesGroup() { document.getElementById('sideGroupEntries').classList.toggle('open'); }
+
+function showView(view, tab) {
+  currentView = view;
+  entriesTab  = tab || null;
+
+  document.getElementById('stockSection').style.display   = view === 'stock'    ? '' : 'none';
+  document.getElementById('oldStockSection').style.display = view === 'oldstock' ? '' : 'none';
+  document.getElementById('entriesSection').style.display = view === 'entries'  ? '' : 'none';
+  document.getElementById('entrySection').style.display    = view === 'entry'    ? '' : 'none';
+
+  document.getElementById('sideLinkStock').classList.toggle('active', view === 'stock');
+  document.getElementById('sideLinkOldStock').classList.toggle('active', view === 'oldstock');
+  document.getElementById('sideLinkEntries').classList.toggle('active', view === 'entries' && !tab);
+  document.getElementById('sideLinkEntry').classList.toggle('active', view === 'entry');
+  document.querySelectorAll('.side-child').forEach(el =>
+    el.classList.toggle('active', view === 'entries' && el.dataset.tab === tab)
+  );
+  if (view === 'entries') document.getElementById('sideGroupEntries').classList.add('open');
+
+  const badge = document.getElementById('entriesTabBadge');
+  badge.textContent = tab || '';
+  badge.style.display = tab ? 'inline-block' : 'none';
+
+  if (view === 'entries')  renderEntries();
+  if (view === 'oldstock') renderOldStock();
+  if (view === 'entry')    ensureEntryDataLoaded();
+
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+// ═══════════════════ Load (Dashboard data) ═══════════════════
 async function loadData(forceRefresh) {
   document.getElementById('errBanner').style.display = 'none';
   setStockLoading();
@@ -838,8 +1101,6 @@ function getStockFiltered() {
   const seg  = document.getElementById('fSegment').value;
   const prod = document.getElementById('fProduct').value;
   return stockRows.filter(r => {
-    // Hide rows where Current Stock, Op Stock, Stock Out and Stock In are
-    // all 0 — nothing ever happened for this product, so there's nothing to show.
     if (!(r.quantity || r.opStock || r.stockOut || r.stockIn)) return false;
     if (seg  && r.segment !== seg)  return false;
     if (prod && r.product !== prod) return false;
@@ -859,9 +1120,6 @@ function sortStock(col) {
   renderStock();
 }
 
-// Keeps the header sort arrows in sync with stockSortCol/stockSortDir on
-// every render, not just on click — so the descending-by-default state on
-// Current Qty shows the right arrow immediately, with no click needed.
 function syncStockSortIcons() {
   document.querySelectorAll('[id^="s-sort-"]').forEach(th => {
     const icon = th.querySelector('.sort-icon');
@@ -875,8 +1133,6 @@ function syncStockSortIcons() {
     if (icon) icon.textContent = stockSortDir === 1 ? '↑' : '↓';
   }
 }
-
-function fmt(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
 
 function renderStock() {
   const rows = getStockFiltered();
@@ -912,7 +1168,7 @@ function renderStock() {
     return av < bv ? -stockSortDir : av > bv ? stockSortDir : 0;
   });
   syncStockSortIcons();
-  lastStockRows = rows; // snapshot for Excel/PDF export — matches what's on screen
+  lastStockRows = rows;
 
   document.getElementById('stockRowCount').textContent = rows.length + ' products';
 
@@ -945,7 +1201,11 @@ function renderStock() {
     </tr>`;
   }
 
-  renderCharts(rows);
+  // Charting is best-effort — if Chart.js hasn't finished loading from the
+  // CDN yet (slow connection, ad-blocker, etc.) the table/KPIs above should
+  // still stand, not get wiped out by an error bubbling up into loadData()'s
+  // catch block.
+  try { renderCharts(rows); } catch (e) { /* charts are a nice-to-have */ }
 }
 
 function renderCharts(rows) {
@@ -1015,15 +1275,11 @@ function setStockEmpty(msg) {
   document.getElementById('stockRowCount').textContent = '0 products';
 }
 
-// ── Export Current Stock (whatever's currently filtered + sorted) ─────
+// ── Export Current Stock ─────
 const STOCK_EXPORT_HEADERS = ['Segment', 'Product', 'Op Stock', 'Stock In', 'Stock Out', 'Current Stock'];
-
 function stockExportRows() {
-  return lastStockRows.map(r => [
-    r.segment, r.product, r.opStock || 0, r.stockIn || 0, r.stockOut || 0, r.quantity || 0
-  ]);
+  return lastStockRows.map(r => [r.segment, r.product, r.opStock || 0, r.stockIn || 0, r.stockOut || 0, r.quantity || 0]);
 }
-
 function exportStockExcel() {
   if (!lastStockRows.length) { toastStock('Nothing to export'); return; }
   const wsData = [STOCK_EXPORT_HEADERS, ...stockExportRows()];
@@ -1034,7 +1290,6 @@ function exportStockExcel() {
   const stamp = new Date().toISOString().slice(0,10);
   XLSX.writeFile(wb, `Current_Stock_${stamp}.xlsx`);
 }
-
 function exportStockPDF() {
   if (!lastStockRows.length) { toastStock('Nothing to export'); return; }
   const { jsPDF } = window.jspdf;
@@ -1060,7 +1315,6 @@ function exportStockPDF() {
 }
 
 function toastStock(msg) {
-  // Minimal inline notice — this dashboard has no toast component of its own.
   const eb = document.getElementById('errBanner');
   eb.style.display = 'flex';
   eb.style.background = 'rgba(245,158,11,0.08)';
@@ -1070,24 +1324,56 @@ function toastStock(msg) {
   setTimeout(() => { eb.style.display = 'none'; }, 2500);
 }
 
+// ═══════════ Carry Forward: Current Stock → tomorrow's Opening Stock ═══════════
+// Replaces the old "download Current Stock → upload it back as Opening
+// Stock" flow. That flow matched products by NAME against a downloaded
+// file, which silently dropped any product that had since been renamed in
+// the Product sheet (that's exactly what caused the 11321-vs-11274
+// discrepancy). This reads stockRows directly — the same live objects the
+// Current Stock table is already drawn from — and carries their Segment +
+// Product straight through, so there's no name round-trip and nothing to
+// mismatch.
+let carryForwardPending = null;
+
+function carryForwardToOpeningStock() {
+  const rows = stockRows.filter(r => (r.quantity || 0) > 0);
+  if (!rows.length) { toastStock('No current stock to carry forward'); return; }
+
+  carryForwardPending = {};
+  rows.forEach(r => { carryForwardPending[r.segment + '||' + r.product] = r.quantity; });
+
+  const d = new Date();
+  d.setDate(d.getDate() + 1); // tomorrow — today's Current Stock becomes tomorrow's Opening Stock
+  const pad = n => String(n).padStart(2, '0');
+  const carryForwardDate = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const rowCount = rows.length;
+
+  showView('entry');
+  ensureEntryDataLoaded().then(() => {
+    document.getElementById('date').value = carryForwardDate;
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('department').value = '';
+    currentEntryType = '';
+    qtyMap = {};
+    document.getElementById('entryTypePill') && (document.getElementById('entryTypePill').style.display = 'none');
+    const cfBanner = document.getElementById('carryForwardBanner');
+    document.getElementById('carryForwardMsg').textContent =
+      `Carried forward ${rowCount} product${rowCount === 1 ? '' : 's'} from today's Current Stock as Opening Stock for ${carryForwardDate}. Select your name (Opening Stock) below, review the quantities, then Submit.`;
+    cfBanner.style.display = 'flex';
+    renderProductTable();
+  });
+}
+
 // ═══════════════════════════ OLD STOCK (date-wise) ═══════════════════════════
-// Unlike Current Stock (read from the live "Current Stock" sheet — no date
-// dimension), Old Stock is computed entirely client-side from entryRows
-// (the raw Opening Stock / Stock In / Stock Out entries, which do carry a
-// Date). For the selected date:
-//   Op Stock  = sum of Opening Stock entries on that date
-//   Stock In  = sum of Stock In entries on that date
-//   Stock Out = sum of Stock Out entries on that date
-//   Current Stock (that date) = Op Stock + Stock In − Stock Out
 let osSortCol = 'quantity', osSortDir = -1;
 let lastOSRows = [];
 
 function isoToDDMMYYYY(iso) {
   if (!iso) return '';
-  const p = iso.split('-'); // yyyy-mm-dd
+  const p = iso.split('-');
   return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : '';
 }
-
 function todayISO() {
   const d = new Date();
   const pad = n => String(n).padStart(2, '0');
@@ -1110,7 +1396,7 @@ function buildOldStockFilters() {
 }
 
 function computeOldStockRows(dateStr) {
-  const map = {}; // "segment||product" → { segment, product, opStock, stockIn, stockOut }
+  const map = {};
   entryRows.forEach(r => {
     if (r.date !== dateStr) return;
     const key = r.segment + '||' + r.product;
@@ -1119,10 +1405,7 @@ function computeOldStockRows(dateStr) {
     else if (r.entryType === 'Stock In')   map[key].stockIn  += (r.quantity || 0);
     else if (r.entryType === 'Stock Out')  map[key].stockOut += (r.quantity || 0);
   });
-  return Object.values(map).map(r => ({
-    ...r,
-    quantity: r.opStock + r.stockIn - r.stockOut // Current Stock as of that date
-  }));
+  return Object.values(map).map(r => ({ ...r, quantity: r.opStock + r.stockIn - r.stockOut }));
 }
 
 function getOldStockFiltered() {
@@ -1133,7 +1416,7 @@ function getOldStockFiltered() {
   const prod = document.getElementById('osProduct').value.trim().toLowerCase();
 
   let rows = computeOldStockRows(dateStr);
-  rows = rows.filter(r => (r.opStock || r.stockIn || r.stockOut || r.quantity)); // hide all-zero rows
+  rows = rows.filter(r => (r.opStock || r.stockIn || r.stockOut || r.quantity));
   if (seg)  rows = rows.filter(r => r.segment === seg);
   if (prod) rows = rows.filter(r => r.product.toLowerCase().includes(prod));
   return rows;
@@ -1186,7 +1469,7 @@ function renderOldStock() {
     return av < bv ? -osSortDir : av > bv ? osSortDir : 0;
   });
   syncOSSortIcons();
-  lastOSRows = rows; // snapshot for Excel/PDF export
+  lastOSRows = rows;
 
   document.getElementById('osRowCount').textContent = rows.length + ' products';
 
@@ -1221,15 +1504,10 @@ function renderOldStock() {
   </tr>`;
 }
 
-// ── Export Old Stock (whatever's currently filtered + sorted) ─────
 const OS_EXPORT_HEADERS = ['Segment', 'Product', 'Op Stock', 'Stock In', 'Stock Out', 'Current Stock'];
-
 function osExportRows() {
-  return lastOSRows.map(r => [
-    r.segment, r.product, r.opStock || 0, r.stockIn || 0, r.stockOut || 0, r.quantity || 0
-  ]);
+  return lastOSRows.map(r => [r.segment, r.product, r.opStock || 0, r.stockIn || 0, r.stockOut || 0, r.quantity || 0]);
 }
-
 function exportOldStockExcel() {
   if (!lastOSRows.length) { toastStock('Nothing to export'); return; }
   const wsData = [OS_EXPORT_HEADERS, ...osExportRows()];
@@ -1240,7 +1518,6 @@ function exportOldStockExcel() {
   const dateVal = document.getElementById('osDate').value || todayISO();
   XLSX.writeFile(wb, `Old_Stock_${dateVal}.xlsx`);
 }
-
 function exportOldStockPDF() {
   if (!lastOSRows.length) { toastStock('Nothing to export'); return; }
   const { jsPDF } = window.jspdf;
@@ -1412,9 +1689,6 @@ function renderEntries() {
       <td class="num">${fmt(r.quantity)}</td>
     </tr>`).join('');
 
-  // Total Qty for whatever's currently shown — respects the active filters
-  // and whichever sidebar tab (All / Opening Stock / Stock In / Stock Out)
-  // is selected, same as the Current Stock table's TOTAL row.
   const totalQty = rows.reduce((s, r) => s + (Number(r.quantity) || 0), 0);
   foot.innerHTML = `<tr>
     <td colspan="5" style="text-align:right;">TOTAL</td>
@@ -1431,6 +1705,463 @@ function setEntriesEmpty(msg) {
   document.getElementById('entriesBody').innerHTML = `<tr><td colspan="6"><div class="state-box">${msg}</div></td></tr>`;
   document.getElementById('entriesRowCount').textContent = '0 rows';
   document.getElementById('entriesFoot').innerHTML = '';
+}
+
+// ═══════════════════════════ NEW ENTRY (form) ═══════════════════════════
+let allUsers    = [];
+let allProducts = [];
+let entryFormLoadPromise = null;
+
+document.getElementById('date').value = new Date().toISOString().split('T')[0];
+
+function ensureEntryDataLoaded() {
+  if (allUsers.length && allProducts.length) return Promise.resolve();
+  if (entryFormLoadPromise) return entryFormLoadPromise;
+  entryFormLoadPromise = initEntryForm();
+  return entryFormLoadPromise;
+}
+
+const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+
+function readCache(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || (Date.now() - parsed.savedAt) > CACHE_TTL_MS) return null;
+    return parsed.data;
+  } catch (e) { return null; }
+}
+function writeCache(key, data) {
+  try { localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data })); }
+  catch (e) { /* storage full/unavailable — safe to ignore */ }
+}
+
+function escapeHtmlLocal(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function populateDropdowns() {
+  const nameSel = document.getElementById('name');
+  const curName = nameSel.value;
+  nameSel.innerHTML = '<option value="">— Select Name —</option>';
+  allUsers.forEach(u => {
+    const o = document.createElement('option');
+    o.value = o.textContent = u.name;
+    nameSel.appendChild(o);
+  });
+  if (curName && allUsers.some(u => u.name === curName)) nameSel.value = curName;
+
+  const curSeg = document.getElementById('segmentFilter').value;
+  const segs   = [...new Set(allProducts.map(p => p.segment))].sort();
+  const segSel = document.getElementById('segmentFilter');
+  segSel.innerHTML = '<option value="">All Segments</option>';
+  segs.forEach(s => {
+    const o = document.createElement('option');
+    o.value = o.textContent = s;
+    segSel.appendChild(o);
+  });
+  if (curSeg && segs.includes(curSeg)) segSel.value = curSeg;
+}
+
+async function refreshUsersAndProductsInBackground() {
+  try {
+    const [uJson, pJson] = await Promise.all([
+      safeFetch(`${GAS_URL}?action=getUsers`, 1),
+      safeFetch(`${GAS_URL}?action=getProducts`, 1)
+    ]);
+    allUsers    = uJson.users;
+    allProducts = pJson.products;
+    writeCache('ppf_users_v1', allUsers);
+    writeCache('ppf_products_v2', allProducts);
+    populateDropdowns();
+    renderProductTable();
+  } catch (e) { /* silent — the visible/cached data just stays as-is */ }
+}
+
+async function initEntryForm() {
+  const lb = document.getElementById('efLoadBanner');
+  const eb = document.getElementById('efErrBanner');
+  const lm = document.getElementById('efLoadMsg');
+  eb.style.display = 'none';
+
+  const cachedUsers    = readCache('ppf_users_v1');
+  const cachedProducts = readCache('ppf_products_v2');
+
+  if (cachedUsers && cachedProducts) {
+    allUsers    = cachedUsers;
+    allProducts = cachedProducts;
+    populateDropdowns();
+    lb.style.display = 'none';
+    refreshUsersAndProductsInBackground();
+    return;
+  }
+
+  lb.style.display = 'flex';
+  lm.textContent   = 'Loading…';
+  let slowStage = 0;
+  const onSlow = () => {
+    slowStage++;
+    lm.textContent = slowStage === 1
+      ? 'Still loading… this can take longer if several people are using the form right now'
+      : 'Still trying — the sheet is busy, hang tight';
+  };
+
+  try {
+    const [uJson, pJson] = await Promise.all([
+      safeFetch(`${GAS_URL}?action=getUsers`, 2, onSlow),
+      safeFetch(`${GAS_URL}?action=getProducts`, 2, onSlow)
+    ]);
+
+    allUsers    = uJson.users;
+    allProducts = pJson.products;
+    writeCache('ppf_users_v1', allUsers);
+    writeCache('ppf_products_v2', allProducts);
+    populateDropdowns();
+
+    lb.style.display = 'none';
+  } catch (err) {
+    lb.style.display = 'none';
+    eb.style.display = 'flex';
+    document.getElementById('efErrMsg').textContent = '⚠ ' + err.message;
+    entryFormLoadPromise = null; // allow Retry to try again
+  }
+}
+
+// ── Stock Out-entry stock restriction ──────────────────────
+let currentEntryType = '';
+let stockOutMap    = {};
+let stockLoaded      = false;
+
+function isStockOutEntry() {
+  const norm = currentEntryType.trim().toLowerCase();
+  return norm.indexOf('stock out') !== -1 || norm.indexOf('stockout') !== -1 || norm.indexOf('sales') !== -1;
+}
+function isOpeningStockEntry() {
+  return currentEntryType.trim().toLowerCase().indexOf('opening') !== -1;
+}
+function isKnownEntryType(val) {
+  const norm = (val || '').trim().toLowerCase();
+  if (!norm) return true;
+  return norm.indexOf('stock out') !== -1 ||
+         norm.indexOf('stockout') !== -1 ||
+         norm.indexOf('sales') !== -1 ||
+         norm.indexOf('opening') !== -1 ||
+         norm.indexOf('stock in') !== -1 ||
+         norm.indexOf('stockin') !== -1;
+}
+function stockKey(segment, product) { return `${segment}||${product}`; }
+function availableStockFor(segment, product) {
+  const key = stockKey(segment, product);
+  return stockOutMap.hasOwnProperty(key) ? Math.max(0, stockOutMap[key]) : 0;
+}
+
+async function refreshStockOutStock() {
+  if (!isStockOutEntry()) return;
+  const dateStr = isoToDDMMYYYY(document.getElementById('date').value);
+  if (!dateStr) { stockOutMap = {}; stockLoaded = false; renderProductTable(); return; }
+  try {
+    const json = await safeFetch(`${GAS_URL}?action=getAllEntries&nocache=1`, 3);
+    const sums = {};
+    (json.rows || []).forEach(r => {
+      if (r.date !== dateStr) return;
+      const key = stockKey(r.segment, r.product);
+      if (!sums[key]) sums[key] = { opStock: 0, stockIn: 0, stockOut: 0 };
+      const qty = Number(r.quantity) || 0;
+      if (r.entryType === 'Opening Stock') sums[key].opStock += qty;
+      else if (r.entryType === 'Stock In')  sums[key].stockIn += qty;
+      else if (r.entryType === 'Stock Out') sums[key].stockOut += qty;
+    });
+    stockOutMap = {};
+    Object.keys(sums).forEach(key => {
+      const s = sums[key];
+      stockOutMap[key] = s.opStock + s.stockIn - s.stockOut;
+    });
+    stockLoaded = true;
+  } catch (e) {
+    stockOutMap = {};
+    stockLoaded = false;
+    entryToast('Could not load stock for that date — ' + e.message, 'fail');
+  }
+  renderProductTable();
+}
+
+function onDateChange() { if (isStockOutEntry()) refreshStockOutStock(); }
+
+function onNameChange() {
+  const val  = document.getElementById('name').value;
+  const user = allUsers.find(u => u.name === val);
+  document.getElementById('email').value      = user ? user.email : '';
+  document.getElementById('department').value = user ? user.dept  : '';
+  currentEntryType = user ? (user.dept || '') : '';
+
+  const warnBanner = document.getElementById('warnBanner');
+  const warnMsg    = document.getElementById('warnMsg');
+
+  if (currentEntryType && !isKnownEntryType(currentEntryType)) {
+    warnMsg.textContent = `⚠ "${currentEntryType}" is not a recognized Entry Type (expected Opening Stock, Stock Out or Stock In). Ask your admin to fix this in the User sheet — submissions may not save correctly.`;
+    warnBanner.style.display = 'flex';
+  } else {
+    warnBanner.style.display = 'none';
+  }
+
+  const badge = document.getElementById('availHeader');
+  const refreshBadge = document.getElementById('stockRefreshBadge');
+
+  // If a Carry Forward just prefilled quantities, keep them for the first
+  // Opening Stock name picked after it — otherwise, a fresh name selection
+  // always starts the quantities clean (as before).
+  if (carryForwardPending && isOpeningStockEntry()) {
+    qtyMap = { ...carryForwardPending };
+    carryForwardPending = null;
+  } else {
+    qtyMap = {};
+  }
+
+  if (isStockOutEntry()) {
+    refreshBadge.style.display = 'inline-block';
+    badge.style.display = 'table-cell';
+    refreshStockOutStock();
+  } else {
+    refreshBadge.style.display = 'none';
+    badge.style.display = 'none';
+    stockOutMap = {};
+    stockLoaded = false;
+    renderProductTable();
+  }
+}
+
+// ── Product table ────────────────
+let qtyMap = {};
+let visibleAvailTotal = 0;
+
+function renderProductTable() {
+  const body       = document.getElementById('ptableBody');
+  const search     = document.getElementById('searchBox').value.trim().toLowerCase();
+  const segFilter  = document.getElementById('segmentFilter').value;
+  const nameChosen = !!document.getElementById('name').value;
+
+  if (!nameChosen) {
+    body.innerHTML = '<tr><td colspan="3"><div class="ptable-empty">Select your name to load products</div></td></tr>';
+    visibleAvailTotal = 0;
+    updateSummary();
+    return;
+  }
+
+  let list = allProducts.slice();
+  if (isStockOutEntry()) {
+    list = list.filter(p => availableStockFor(p.segment, p.product) > 0);
+  }
+  if (segFilter) list = list.filter(p => p.segment === segFilter);
+  if (search) list = list.filter(p => p.product.toLowerCase().includes(search) || p.segment.toLowerCase().includes(search));
+  list.sort((a, b) => a.segment.localeCompare(b.segment) || a.product.localeCompare(b.product));
+
+  visibleAvailTotal = isStockOutEntry()
+    ? list.reduce((sum, p) => sum + availableStockFor(p.segment, p.product), 0)
+    : 0;
+
+  if (!list.length) {
+    body.innerHTML = `<tr><td colspan="3"><div class="ptable-empty">${
+      isStockOutEntry() && !stockLoaded ? 'Loading current stock…' :
+      isStockOutEntry() ? 'No products with stock available' : 'No products found'
+    }</div></td></tr>`;
+    updateSummary();
+    return;
+  }
+
+  body.innerHTML = list.map(p => {
+    const key   = stockKey(p.segment, p.product);
+    const val   = qtyMap.hasOwnProperty(key) ? qtyMap[key] : '';
+    const avail = isStockOutEntry() ? availableStockFor(p.segment, p.product) : null;
+    const rowHasQty = Number(val) > 0;
+    const availCell = isStockOutEntry()
+      ? `<td class="p-avail${avail === 0 ? ' zero' : ''}">${avail}</td>`
+      : '';
+    const maxAttr = isStockOutEntry() ? `max="${avail}"` : '';
+    return `<tr class="${rowHasQty ? 'has-qty' : ''}" data-key="${escapeHtmlLocal(key)}">
+      <td>
+        <div class="p-name">${escapeHtmlLocal(p.product)}</div>
+        <div class="p-segment">${escapeHtmlLocal(p.segment)}</div>
+      </td>
+      ${availCell}
+      <td>
+        <input type="number" class="qty-input" min="0" ${maxAttr} placeholder="0"
+          value="${val}"
+          oninput="onQtyInput('${key.replace(/'/g,"\\'")}', this)"
+        />
+      </td>
+    </tr>`;
+  }).join('');
+
+  updateSummary();
+}
+
+function onQtyInput(key, inputEl) {
+  let raw = inputEl.value;
+  let num = raw === '' ? '' : Math.max(0, Number(raw) || 0);
+
+  if (isStockOutEntry()) {
+    const [segment, product] = key.split('||');
+    const avail = availableStockFor(segment, product);
+    if (num !== '' && num > avail) {
+      num = avail;
+      inputEl.value = num;
+      entryToast(`Only ${avail} in stock — capped`, 'fail');
+    }
+  }
+
+  if (num === '' || num === 0) {
+    delete qtyMap[key];
+    inputEl.closest('tr').classList.remove('has-qty');
+  } else {
+    qtyMap[key] = num;
+    inputEl.closest('tr').classList.add('has-qty');
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const keys  = Object.keys(qtyMap);
+  const total = keys.reduce((sum, k) => sum + (Number(qtyMap[k]) || 0), 0);
+  document.getElementById('summaryCount').textContent = `${keys.length} product${keys.length === 1 ? '' : 's'} selected`;
+  document.getElementById('summaryTotal').textContent = total;
+  document.getElementById('submitBtn').disabled = keys.length === 0 || !document.getElementById('name').value;
+
+  const availWrap = document.getElementById('summaryAvailWrap');
+  if (isStockOutEntry() && document.getElementById('name').value) {
+    availWrap.style.display = '';
+    document.getElementById('summaryAvailTotal').textContent = visibleAvailTotal.toLocaleString('en-IN');
+  } else {
+    availWrap.style.display = 'none';
+  }
+}
+
+function makeSubmissionId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'sub-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+}
+
+async function postBatch(entries, retries = 3, onSlow) {
+  const submissionId = makeSubmissionId();
+  for (let attempt = 0; attempt < retries; attempt++) {
+    const controller = new AbortController();
+    const killer = setTimeout(() => controller.abort(), 120000);
+    const slowTimer = setTimeout(() => { if (onSlow) onSlow(attempt); }, 6000);
+    try {
+      const res = await fetch(GAS_URL, {
+        method:  'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body:    JSON.stringify({ action: 'batch', entries, submissionId }),
+        signal:  controller.signal
+      });
+      const text = await res.text();
+      const json = parseGasResponse(text);
+      if (!json.success) throw new Error(json.error || 'Server error');
+      return json;
+    } catch (err) {
+      if (attempt === retries - 1) {
+        throw err.name === 'AbortError' ? new Error('Server timed out — try again') : err;
+      }
+      await new Promise(r => setTimeout(r, 2000 + Math.random() * 2000));
+    } finally {
+      clearTimeout(killer);
+      clearTimeout(slowTimer);
+    }
+  }
+}
+
+document.getElementById('form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const date = document.getElementById('date').value;
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const entryType = document.getElementById('department').value;
+
+  if (!date) { entryToast('Required: Date', 'fail'); return; }
+  if (!name) { document.getElementById('name').focus(); entryToast('Required: Name', 'fail'); return; }
+
+  const keys = Object.keys(qtyMap);
+  if (!keys.length) { entryToast('Enter a quantity for at least one product', 'fail'); return; }
+
+  if (isStockOutEntry()) {
+    for (const key of keys) {
+      const [segment, product] = key.split('||');
+      const avail = availableStockFor(segment, product);
+      if ((Number(qtyMap[key]) || 0) > avail) {
+        entryToast(`Stock changed — ${product} now has only ${avail} available. Please review.`, 'fail');
+        renderProductTable();
+        return;
+      }
+    }
+  }
+
+  const entries = keys.map(key => {
+    const [segment, product] = key.split('||');
+    return { date, name, email, entryType, segment, product, quantity: Number(qtyMap[key]) || 0 };
+  });
+
+  const btn = document.getElementById('submitBtn');
+  const lbl = document.getElementById('submitLabel');
+  btn.disabled = true;
+  lbl.textContent = `Submitting ${entries.length} item${entries.length === 1 ? '' : 's'}…`;
+
+  let slowStage = 0;
+  const onSlow = () => {
+    slowStage++;
+    lbl.textContent = slowStage === 1
+      ? 'Still saving… the sheet can take a bit longer when it\'s busy'
+      : 'Still trying — please keep this tab open';
+  };
+
+  try {
+    const result = await postBatch(entries, 3, onSlow);
+    const count = result.inserted != null ? result.inserted : entries.length;
+    qtyMap = {};
+    let msg = `${count} entr${count === 1 ? 'y' : 'ies'} submitted ✓`;
+    if (result.skippedDuplicates) msg += ` (${result.skippedDuplicates} duplicate skipped)`;
+    entryToast(msg, 'success');
+    document.getElementById('carryForwardBanner').style.display = 'none';
+    if (isStockOutEntry()) await refreshStockOutStock();
+    else renderProductTable();
+    loadData(true); // the dashboard's Current Stock just changed — refresh it too
+  } catch (err) {
+    entryToast(`Submit failed — ${err.message}`, 'fail');
+  }
+
+  lbl.textContent = 'Submit Entry';
+  updateSummary();
+});
+
+function resetForm() {
+  if (Object.keys(qtyMap).length && !confirm('This will clear all entered quantities. Continue?')) return;
+  qtyMap = {};
+  carryForwardPending = null;
+  document.getElementById('date').value       = new Date().toISOString().split('T')[0];
+  document.getElementById('name').value       = '';
+  document.getElementById('email').value      = '';
+  document.getElementById('department').value = '';
+  document.getElementById('searchBox').value  = '';
+  document.getElementById('segmentFilter').value = '';
+  currentEntryType = '';
+  stockOutMap    = {};
+  stockLoaded      = false;
+  document.getElementById('stockRefreshBadge').style.display = 'none';
+  document.getElementById('availHeader').style.display = 'none';
+  document.getElementById('warnBanner').style.display = 'none';
+  document.getElementById('carryForwardBanner').style.display = 'none';
+  renderProductTable();
+}
+
+function entryToast(msg, type) {
+  const t = document.getElementById('entryToast');
+  document.getElementById('entryToastIcon').textContent = type === 'success' ? '✓' : '✕';
+  document.getElementById('entryToastMsg').textContent  = msg;
+  t.className = type;
+  void t.offsetWidth;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
 }
 
 // ── Init ───────────────────────────────────────────────
